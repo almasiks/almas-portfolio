@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-title-key="meta.title" data-desc-key="meta.desc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Almas Magrupov — Information Systems student at KBTU, ML engineer</title>
+<meta name="description" content="Personal website of Almas Magrupov: education at KBTU, completed subjects, projects, achievements, hobbies and plans.">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="preload" href="fonts/onest-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/portrait-cutout.webp" as="image">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#top">Almas</a>
+  <div class="top-right">
+    <div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+      <button type="button" data-lang="kk" lang="kk" aria-label="Қазақша" aria-pressed="false">ҚАЗ</button>
+      <button type="button" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">РУС</button>
+      <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">ENG</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">
+      <span data-i18n="nav.menu">Menu</span><span class="bars" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<nav class="menu" id="menu" aria-label="Sections" data-i18n-attr="aria-label:nav.index">
+  <button type="button" class="close" data-i18n="nav.close">Close</button>
+  <h2 data-i18n="nav.index">Sections</h2>
+  <ol>
+    <li><a href="#education" data-i18n="nav.education">Education &amp; experience</a></li>
+    <li><a href="#subjects" data-i18n="nav.subjects">Subjects</a></li>
+    <li><a href="#projects" data-i18n="nav.projects">Projects &amp; skills</a></li>
+    <li><a href="#achievements" data-i18n="nav.achievements">Achievements</a></li>
+    <li><a href="#interests" data-i18n="nav.interests">Interests</a></li>
+    <li><a href="#plans" data-i18n="nav.plans">Plans</a></li>
+    <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+  </ol>
+  <h2 data-i18n="nav.more">More</h2>
+  <ul class="small">
+    <li><a href="https://github.com/almasiks" rel="noopener" target="_blank" data-i18n="nav.github">GitHub</a></li>
+    <li><a href="privacy.html" data-keep-lang="privacy.html" data-i18n="nav.privacy">Privacy</a></li>
+  </ul>
+</nav>
+
+<p id="i18n-error" class="sr-only" role="status" hidden data-i18n="err.i18n">Translations could not be loaded. Showing English.</p>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-t">
+    <h1 class="sr-only" id="hero-t" data-i18n="hero.h1">Almas Magrupov</h1>
+    <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Almas — Magrupov</span></div></div>
+    <img class="portrait" src="img/portrait-cutout.webp" width="1400" height="866" fetchpriority="high" alt="Portrait of Almas Magrupov" data-i18n-attr="alt:hero.alt">
+    <div class="hero-foot">
+      <p><span data-i18n="hero.line1">Information Systems student at KBTU</span><br><span data-i18n="hero.line2">Freelance ML engineer</span><br><span data-i18n="hero.line3">Hiking · Football</span></p>
+      <p class="right" data-i18n="hero.place">Almaty, Kazakhstan</p>
+    </div>
+  </section>
+
+<section class="sec" id="education" aria-labelledby="education-t">
+  <div class="sec-inner">
+    <div class="sec-head reveal"><span class="sec-num" aria-hidden="true">01</span><h2 class="sec-title" id="education-t" data-i18n="nav.education">Education &amp; experience</h2></div>
+    <p class="lead reveal" data-i18n="ed.lead">I study Information Systems at KBTU in Almaty. I build LLM applications and RAG pipelines, and I am working towards a career as an ML engineer.</p>
+    <div class="rows">
+      <div class="row reveal"><div><h3 data-i18n="ed.kbtu.h">Kazakh-British Technical University (KBTU)</h3><p class="meta" data-i18n="ed.kbtu.m">Bachelor&#x27;s in Information Systems · Sep 2024 – present</p></div><p data-i18n="ed.kbtu.d">Algorithms, databases, OOP and software architecture. In parallel I study ML and MLOps on my own: linear algebra, statistics, neural networks and transformers.</p></div>
+      <div class="row reveal"><div><h3 data-i18n="ed.school.h">School-Gymnasium No. 113</h3><p class="meta" data-i18n="ed.school.m">Almaty · graduated 2024</p></div><p data-i18n="ed.school.d">Secondary education before KBTU.</p></div>
+      <div class="row reveal"><div><h3 data-i18n="ed.exp.h">Freelance ML Engineer</h3><p class="meta" data-i18n="ed.exp.m">Almaty · 2024 – present</p></div><p data-i18n="ed.exp.d">LLM applications and RAG pipelines for clients with LangChain, Qdrant and FastAPI. FastAPI backends deployed with Docker on Vercel or a VPS. Local model inference with Ollama in client-facing AI agent APIs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="subjects" aria-labelledby="subjects-t">
+  <div class="sec-inner">
+    <div class="sec-head reveal"><span class="sec-num" aria-hidden="true">02</span><h2 class="sec-title" id="subjects-t" data-i18n="nav.subjects">Subjects</h2></div>
+    <p class="lead reveal" data-i18n="sub.lead">Courses I have completed at KBTU so far.</p>
+    <ul class="subjects">
+      <li class="reveal"><h3 data-i18n="sub.1.n">Calculus</h3><p data-i18n="sub.1.d">Limits, derivatives, integrals and series.</p></li>
+      <li class="reveal"><h3 data-i18n="sub.2.n">Linear Algebra</h3><p data-i18n="sub.2.d">Vectors, matrices and eigenvalues; the base for machine learning.</p></li>
+      <li class="reveal"><h3 data-i18n="sub.3.n">Discrete Structures</h3><p data-i18n="sub.3.d">Logic, sets, relations, graphs and counting.</p></li>
+      <li class="reveal"><h3 data-i18n="sub.4.n">Algorithms and Data Structures</h3><p data-i18n="sub.4.d">Sorting, searching, trees, graphs and complexity analysis.</p></li>
+      <li class="reveal"><h3 data-i18n="sub.5.n">Web Programming</h3><p data-i18n="sub.5.d">HTML, CSS, JavaScript and building web applications.</p></li>
+      <li class="reveal"><h3 data-i18n="sub.6.n">Object-Oriented Programming</h3><p data-i18n="sub.6.d">Classes, inheritance, polymorphism and design principles.</p></li>
+      <li class="reveal"><h3 data-i18n="sub.7.n">Introduction to Machine Learning</h3><p data-i18n="sub.7.d">Core models, training and evaluation.</p></li>
+      <li class="reveal"><h3 data-i18n="sub.8.n">Programming Principles 1</h3><p data-i18n="sub.8.d">Fundamentals of programming and problem solving.</p></li>
+      <li class="reveal"><h3 data-i18n="sub.9.n">Programming Principles 2</h3><p data-i18n="sub.9.d">The continuation: more advanced programming techniques.</p></li>
+      <li class="reveal"><h3 data-i18n="sub.10.n">Databases</h3><p data-i18n="sub.10.d">Relational model, SQL and schema design.</p></li>
+      <li class="reveal"><h3 data-i18n="sub.11.n">Statistics</h3><p data-i18n="sub.11.d">Probability, distributions and hypothesis testing.</p></li>
+      <li class="reveal"><h3 data-i18n="sub.12.n">Introduction to Networks</h3><p data-i18n="sub.12.d">Network layers, protocols and how the internet works.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec light" id="projects" aria-labelledby="projects-t">
+  <div class="sec-inner">
+    <div class="sec-head reveal"><span class="sec-num" aria-hidden="true">03</span><h2 class="sec-title" id="projects-t" data-i18n="nav.projects">Projects &amp; skills</h2></div>
+    <p class="lead reveal" data-i18n="proj.lead">Two projects and the tools I work with.</p>
+    <div class="rows">
+      <div class="row reveal"><div><h3 data-i18n="p1.n">Steppe Chess: Grandmaster Journey</h3><p class="meta" data-i18n="p1.m">nFactorial task · deployed on Vercel</p><p class="stack">React.js · Next.js · Tailwind CSS · chess.js</p></div>
+        <div><p data-i18n="p1.d">A web chess platform with a Kazakh cultural theme. Play against a bot or locally with a friend, solve the daily puzzle (Batyr Challenge) with an AI hint advisor, earn in-game currency (Asyki), climb the Khanate leaderboard and spend coins in the Silk Road Bazaar.</p><p class="link-line"><a href="https://github.com/almasiks" target="_blank" rel="noopener" data-i18n="link.github">GitHub profile</a></p></div></div>
+      <div class="row reveal"><div><h3 data-i18n="p2.n">RAG Portfolio Assistant</h3><p class="meta" data-i18n="p2.m">Pet project · no public demo</p><p class="stack">LangChain · Qdrant · FastAPI · Vercel</p></div>
+        <div><p data-i18n="p2.d">A chat assistant on top of RAG for a personal portfolio site. Vector search over documents with hybrid ranking (semantic and BM25), and answers streamed to the client with Server-Sent Events.</p></div></div>
+    </div>
+    <div class="skills reveal">
+      <h3 data-i18n="skills.h">Skills</h3>
+      <dl>
+        <div><dt data-i18n="skills.prog">Programming languages</dt><dd>Python, SQL</dd></div>
+        <div><dt>ML / AI</dt><dd>LangChain, RAG, Embeddings, LLM APIs, Qdrant, Ollama</dd></div>
+        <div><dt>Backend</dt><dd>FastAPI, REST API, Docker, Vercel</dd></div>
+        <div><dt data-i18n="skills.tools">Developer tools</dt><dd>Git, GitHub</dd></div>
+        <div><dt data-i18n="skills.spoken">Spoken languages</dt><dd data-i18n="skills.spoken.v">Kazakh (native) · Russian (native) · English (B1–B2)</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="achievements" aria-labelledby="achievements-t">
+  <div class="sec-inner">
+    <div class="sec-head reveal"><span class="sec-num" aria-hidden="true">04</span><h2 class="sec-title" id="achievements-t" data-i18n="nav.achievements">Achievements</h2></div>
+    <p class="lead reveal" data-i18n="ach.lead">Grants and courses.</p>
+    <div class="rows">
+      <div class="row reveal"><div><h3 data-i18n="a1.n">outpeer Programming School Grant</h3><p class="meta" data-i18n="a1.m">November 2025 · winner</p></div><p data-i18n="a1.d">Won a grant in the competitive selection of the outpeer programming school.</p></div>
+      <div class="row reveal"><div><h3 data-i18n="a2.n">Tech Orda: Machine Learning and AI</h3><p class="meta" data-i18n="a2.m">2026 · grant recipient</p></div><p data-i18n="a2.d">Awarded a Tech Orda grant to study Machine Learning and AI at ITech Research.</p></div>
+      <div class="row reveal"><div><h3 data-i18n="a3.n">nFactorial × Higgsfield Growth Manager Course</h3><p class="meta" data-i18n="a3.m">2025 · certificate of completion</p></div><p data-i18n="a3.d">Completed a selective course on product growth and AI tools.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="interests" aria-labelledby="interests-t">
+  <div class="sec-inner">
+    <div class="sec-head reveal"><span class="sec-num" aria-hidden="true">05</span><h2 class="sec-title" id="interests-t" data-i18n="nav.interests">Interests</h2></div>
+    <p class="lead reveal" data-i18n="int.lead">Away from the screen.</p>
+    <div class="rows">
+      <div class="row reveal"><h3 data-i18n="int.h1">Hiking</h3><p data-i18n="int.d1">I love walking up to mountain peaks and ridges. A day in the mountains is the best way for me to reset.</p></div>
+      <div class="row reveal"><h3 data-i18n="int.h2">Football</h3><p data-i18n="int.d2">I play football with friends whenever I can.</p></div>
+    </div>
+    <div class="photos">
+      <figure class="wide reveal"><img src="img/lake.webp" width="1500" height="844" loading="lazy" decoding="async" alt="Almas standing by a mountain lake" data-i18n-attr="alt:int.alt1"></figure>
+      <figure class="tall reveal"><img src="img/rock.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Almas standing on a boulder in a mountain valley" data-i18n-attr="alt:int.alt2"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="plans" aria-labelledby="plans-t">
+  <div class="sec-inner">
+    <div class="sec-head reveal"><span class="sec-num" aria-hidden="true">06</span><h2 class="sec-title" id="plans-t" data-i18n="nav.plans">Plans</h2></div>
+    <p class="lead reveal" data-i18n="plans.lead">Where I am going.</p>
+    <p class="reveal" style="max-width:46rem;margin-bottom:28px" data-i18n="plans.d">My goal is to become an ML engineer: to build models and the infrastructure that puts them into production.</p>
+    <ul class="plans reveal">
+      <li data-i18n="plans.1">Complete the Tech Orda Machine Learning and AI course.</li>
+      <li data-i18n="plans.2">Go deeper into MLOps and model deployment.</li>
+      <li data-i18n="plans.3">Keep shipping small, finished projects.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="contact" aria-labelledby="contact-t">
+  <div class="sec-inner">
+    <div class="sec-head reveal"><span class="sec-num" aria-hidden="true">07</span><h2 class="sec-title" id="contact-t" data-i18n="nav.contact">Contact</h2></div>
+    <p class="lead reveal" data-i18n="contact.lead">Get in touch.</p>
+    <p class="reveal" data-i18n="contact.d">The easiest way is email. My code is on GitHub.</p>
+    <div class="contact-actions reveal">
+      <button type="button" class="btn solid" id="mail-btn" data-i18n="contact.email">Email me</button>
+      <a class="btn" href="https://github.com/almasiks" target="_blank" rel="noopener" data-i18n="link.github">GitHub profile</a>
+    </div>
+    <p class="muted reveal"><span data-i18n="contact.priv">I do not publish my phone number or home address.</span> <a href="privacy.html" data-keep-lang="privacy.html" data-i18n="nav.privacy">Privacy</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 Almas Magrupov</span>
+  <span data-i18n="foot.built">Built with AI assistance as a Software Engineering course project.</span>
+  <a href="privacy.html" data-keep-lang="privacy.html" data-i18n="nav.privacy">Privacy</a>
+</footer>
+</body>
+</html>
