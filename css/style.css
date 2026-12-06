@@ -210,6 +210,10 @@ main { position: relative; }
 .btn.solid { background: var(--rust); border-color: var(--rust); color: var(--ink); font-weight: 600; }
 .btn.solid:hover { background: var(--cream); border-color: var(--cream); color: var(--ink); }
 
+.mail-reveal { margin: 0 0 28px; padding: 22px; border: 1px solid var(--line); max-width: 46rem; }
+.mail-reveal[hidden] { display: none; }
+.mail-addr { font-size: clamp(1.1rem, 3.4vw, 1.7rem); font-weight: 600; word-break: break-all; user-select: all; }
+
 .foot {
   padding: 28px var(--pad) 36px; border-top: 1px solid var(--line);
   display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between;

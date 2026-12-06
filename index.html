@@ -101,7 +101,7 @@
     <p class="lead reveal" data-i18n="proj.lead">Two projects and the tools I work with.</p>
     <div class="rows">
       <div class="row reveal"><div><h3 data-i18n="p1.n">Steppe Chess: Grandmaster Journey</h3><p class="meta" data-i18n="p1.m">nFactorial task · deployed on Vercel</p><p class="stack">React.js · Next.js · Tailwind CSS · chess.js</p></div>
-        <div><p data-i18n="p1.d">A web chess platform with a Kazakh cultural theme. Play against a bot or locally with a friend, solve the daily puzzle (Batyr Challenge) with an AI hint advisor, earn in-game currency (Asyki), climb the Khanate leaderboard and spend coins in the Silk Road Bazaar.</p><p class="link-line"><a href="https://github.com/almasiks" target="_blank" rel="noopener" data-i18n="link.github">GitHub profile</a></p></div></div>
+        <div><p data-i18n="p1.d">A web chess platform with a Kazakh cultural theme. Play against a bot or locally with a friend, solve the daily puzzle (Batyr Challenge) with an AI hint advisor, earn in-game currency (Asyki), climb the Khanate leaderboard and spend coins in the Silk Road Bazaar.</p><p class="link-line"><a href="https://chess-nfactorial-2glm.vercel.app/" target="_blank" rel="noopener" data-i18n="link.demo">Live demo</a> · <a href="https://github.com/almasiks" target="_blank" rel="noopener" data-i18n="link.github">GitHub profile</a></p></div></div>
       <div class="row reveal"><div><h3 data-i18n="p2.n">RAG Portfolio Assistant</h3><p class="meta" data-i18n="p2.m">Pet project · no public demo</p><p class="stack">LangChain · Qdrant · FastAPI · Vercel</p></div>
         <div><p data-i18n="p2.d">A chat assistant on top of RAG for a personal portfolio site. Vector search over documents with hybrid ranking (semantic and BM25), and answers streamed to the client with Server-Sent Events.</p></div></div>
     </div>
@@ -166,6 +166,15 @@
     <div class="contact-actions reveal">
       <button type="button" class="btn solid" id="mail-btn" data-i18n="contact.email">Email me</button>
       <a class="btn" href="https://github.com/almasiks" target="_blank" rel="noopener" data-i18n="link.github">GitHub profile</a>
+    </div>
+    <div class="mail-reveal" id="mail-reveal" hidden>
+      <p class="mail-addr" id="mail-addr"></p>
+      <div class="contact-actions">
+        <button type="button" class="btn" id="mail-copy" data-i18n="contact.copy">Copy address</button>
+        <a class="btn" id="mail-gmail" target="_blank" rel="noopener" data-i18n="contact.gmail">Open in Gmail</a>
+        <a class="btn" id="mail-app" data-i18n="contact.app">Open mail app</a>
+      </div>
+      <p class="muted" id="mail-status" role="status"></p>
     </div>
     <p class="muted reveal"><span data-i18n="contact.priv">I do not publish my phone number or home address.</span> <a href="privacy.html" data-keep-lang="privacy.html" data-i18n="nav.privacy">Privacy</a></p>
   </div>

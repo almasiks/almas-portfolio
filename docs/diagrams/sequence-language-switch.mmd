@@ -1,0 +1,24 @@
+sequenceDiagram
+  actor V as Visitor
+  participant B as Browser (index.html)
+  participant A as app.js
+  participant J as i18n/<lang>.json
+  participant L as localStorage
+  V->>B: Opens page (optionally ?lang=kk)
+  B->>A: DOMContentLoaded (script is deferred)
+  A->>A: Pick language: URL, then storage, then browser, else en
+  A->>J: fetch i18n/kk.json
+  alt file loads
+    J-->>A: JSON dictionary
+    A->>B: Replace text, alt, aria-label, title, meta, html lang
+    A->>B: Build marquee, mark active button
+  else file missing or blocked
+    A->>B: Keep built-in English, show status message
+  end
+  V->>B: Clicks "RU"
+  B->>A: click event
+  A->>J: fetch i18n/ru.json
+  J-->>A: JSON dictionary
+  A->>B: Update page in place (same section stays)
+  A->>L: save "lang=ru"
+  A->>B: replaceState ?lang=ru

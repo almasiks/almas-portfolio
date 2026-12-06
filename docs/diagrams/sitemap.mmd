@@ -1,0 +1,15 @@
+flowchart TD
+  H["index.html (single page)"]
+  H --> S0["Hero: name marquee, portrait, language switch"]
+  H --> S1["01 Education and experience"]
+  H --> S2["02 Subjects (12)"]
+  H --> S3["03 Projects and skills"]
+  H --> S4["04 Achievements"]
+  H --> S5["05 Interests (hiking, football)"]
+  H --> S6["06 Plans"]
+  H --> S7["07 Contact"]
+  H --> M["Slide-out menu (all sections)"]
+  H --> P["privacy.html"]
+  S7 --> G["GitHub profile (external)"]
+  S7 --> E["Email button (mailto built by script)"]
+  P --> H

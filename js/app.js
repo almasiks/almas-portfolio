@@ -25,6 +25,7 @@
   }
 
   var cache = {};
+  var currentDict = {};
   function loadDict(lang) {
     if (cache[lang]) return Promise.resolve(cache[lang]);
     return fetch("i18n/" + lang + ".json", { credentials: "same-origin" })
@@ -36,6 +37,7 @@
   }
 
   function apply(dict, lang) {
+    currentDict = dict;
     root.setAttribute("lang", lang);
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var v = dict[el.getAttribute("data-i18n")];
@@ -137,12 +139,31 @@
     b.addEventListener("click", function () { setLang(b.getAttribute("data-lang"), true); });
   });
 
-  /* ---------- contact (address is assembled on click, not printed in the HTML) ---------- */
+  /* ---------- contact (the address is assembled on click, never printed in the HTML) ---------- */
   var mail = document.getElementById("mail-btn");
   if (mail) {
     mail.addEventListener("click", function () {
       var parts = ["magrupovalmas06", "gmail.com"];
-      window.location.href = "mailto:" + parts[0] + "@" + parts[1];
+      var addr = parts[0] + "@" + parts[1];
+      var box = document.getElementById("mail-reveal");
+      document.getElementById("mail-addr").textContent = addr;
+      document.getElementById("mail-gmail").setAttribute("href", "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(addr));
+      document.getElementById("mail-app").setAttribute("href", "mailto:" + addr);
+      box.hidden = false;
+      var copy = document.getElementById("mail-copy");
+      copy.onclick = function () {
+        var status = document.getElementById("mail-status");
+        function done() { status.textContent = currentDict["contact.copied"] || ""; }
+        try {
+          navigator.clipboard.writeText(addr).then(done, function () { selectText(); });
+        } catch (e) { selectText(); }
+      };
+      function selectText() {
+        var r = document.createRange();
+        r.selectNodeContents(document.getElementById("mail-addr"));
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      }
+      box.scrollIntoView({ block: "nearest" });
     });
   }
 

@@ -1,0 +1,21 @@
+flowchart LR
+  subgraph Browser
+    HTML["index.html / privacy.html<br/>semantic markup, data-i18n keys"]
+    CSS["css/style.css + fonts.css<br/>variables, responsive, reduced motion"]
+    JS["js/app.js<br/>i18n, menu, marquee, reveal, mail button"]
+  end
+  subgraph Static files on hosting
+    I18N["i18n/kk.json, ru.json, en.json"]
+    IMG["img/*.webp (EXIF removed)"]
+    FNT["fonts/Onest *.woff2 (OFL)"]
+  end
+  LS[("localStorage: lang")]
+  HOST["InfinityFree (static, HTTPS)"]
+  HTML --> CSS
+  HTML --> JS
+  JS -- fetch --> I18N
+  HTML --> IMG
+  CSS --> FNT
+  JS <--> LS
+  HOST -. serves .-> HTML
+  HOST -. serves .-> I18N

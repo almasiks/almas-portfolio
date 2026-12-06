@@ -27,7 +27,7 @@
     "id": "T05",
     "name": "Links: anchors resolve, external links use rel=noopener, local pages exist",
     "result": "PASS",
-    "detail": "15 links; broken=[], noopener-missing=[], missing=[]"
+    "detail": "16 links; broken=[], noopener-missing=[], missing=[]"
   },
   {
     "id": "T06",
@@ -57,7 +57,7 @@
     "id": "T10",
     "name": "Translation files: same keys, none empty, none left in English",
     "result": "PASS",
-    "detail": "keys=111, same_keys=True, empty=[], identical_to_EN=[]"
+    "detail": "keys=116, same_keys=True, empty=[], identical_to_EN=[]"
   },
   {
     "id": "T11",
@@ -87,7 +87,7 @@
     "id": "T15",
     "name": "Initial page weight under 1 MB (lazy images excluded)",
     "result": "PASS",
-    "detail": "39 KB"
+    "detail": "32 KB"
   },
   {
     "id": "T16",
@@ -100,5 +100,11 @@
     "name": "Mobile (360 px): menu opens by tap, link navigates and closes it",
     "result": "PASS",
     "detail": "visible=True, closed_after_tap=True, contact_top=443"
+  },
+  {
+    "id": "T18",
+    "name": "Contact: click reveals address with Gmail / mail-app / copy options (hidden before click)",
+    "result": "PASS",
+    "detail": "hidden_before=True, shown=True, gmail_link_ok=True, mailto_ok=True"
   }
 ]

@@ -162,6 +162,16 @@ with sync_playwright() as p:
     pos = pg.evaluate("document.getElementById(\"contact\").getBoundingClientRect().top")  # last section cannot reach the very top of a short page
     rec("T17", "Mobile (360 px): menu opens by tap, link navigates and closes it", vis and closed and 0 <= pos < 740, f"visible={vis}, closed_after_tap={closed}, contact_top={pos:.0f}")
     pg.close()
+    # T18 contact: button reveals the address with copy / Gmail / mail-app options
+    pg = br.new_page(viewport={"width": 1280, "height": 800}); pg.goto(f"{BASE}/index.html?lang=ru"); pg.wait_for_timeout(600)
+    hidden_before = pg.evaluate("document.getElementById('mail-reveal').hidden")
+    pg.click("#mail-btn"); pg.wait_for_timeout(300)
+    shown = not pg.evaluate("document.getElementById('mail-reveal').hidden")
+    addr = pg.inner_text("#mail-addr")
+    gm = pg.get_attribute("#mail-gmail", "href"); app = pg.get_attribute("#mail-app", "href")
+    ok18 = hidden_before and shown and re.fullmatch(r"[^@\s]+@[^@\s]+\.[a-z]+", addr) and gm.startswith("https://mail.google.com/") and app.startswith("mailto:")
+    rec("T18", "Contact: click reveals address with Gmail / mail-app / copy options (hidden before click)", bool(ok18), f"hidden_before={hidden_before}, shown={shown}, gmail_link_ok={gm.startswith('https://mail.google.com/')}, mailto_ok={app.startswith('mailto:')}")
+    pg.close()
     br.close()
 
 json.dump(results, open(ROOT / "tests" / "results.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
