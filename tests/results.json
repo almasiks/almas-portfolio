@@ -1,0 +1,104 @@
+[
+  {
+    "id": "T01",
+    "name": "Menu navigation reaches all 7 sections",
+    "result": "PASS",
+    "detail": "7/7 sections reached"
+  },
+  {
+    "id": "T02",
+    "name": "Three-language switching (text, <html lang>, title)",
+    "result": "PASS",
+    "detail": "[('kk', True, True), ('ru', True, True), ('en', True, True)]"
+  },
+  {
+    "id": "T03",
+    "name": "Chosen language is remembered (reload + other page)",
+    "result": "PASS",
+    "detail": "reload=True, privacy page=True"
+  },
+  {
+    "id": "T04",
+    "name": "No horizontal scroll at 360–1920 px",
+    "result": "PASS",
+    "detail": "{360: True, 390: True, 768: True, 1024: True, 1440: True, 1920: True}"
+  },
+  {
+    "id": "T05",
+    "name": "Links: anchors resolve, external links use rel=noopener, local pages exist",
+    "result": "PASS",
+    "detail": "15 links; broken=[], noopener-missing=[], missing=[]"
+  },
+  {
+    "id": "T06",
+    "name": "All images load and have alt text",
+    "result": "PASS",
+    "detail": "3 images; problems=[]"
+  },
+  {
+    "id": "T07",
+    "name": "No phone number or plain-text email in HTML, JSON or rendered DOM; contact button present",
+    "result": "PASS",
+    "detail": "phone_match=False, email_in_source=False, email_in_DOM=False, button=True"
+  },
+  {
+    "id": "T08",
+    "name": "Accessibility structure and keyboard: one h1, landmarks, skip link first, menu opens/closes with keyboard",
+    "result": "PASS",
+    "detail": "h1=1, landmarks=[True, True, True, True], first tab stop='skip', open=True, esc-close=True"
+  },
+  {
+    "id": "T09",
+    "name": "axe-core WCAG 2.1 A/AA audit (EN, RU, KK)",
+    "result": "PASS",
+    "detail": "{'en': [], 'ru': [], 'kk': []}"
+  },
+  {
+    "id": "T10",
+    "name": "Translation files: same keys, none empty, none left in English",
+    "result": "PASS",
+    "detail": "keys=111, same_keys=True, empty=[], identical_to_EN=[]"
+  },
+  {
+    "id": "T11",
+    "name": "Kazakh letters render with the self-hosted font",
+    "result": "PASS",
+    "detail": "{'r': {'400': True, '700': True}, 'loaded': 6}"
+  },
+  {
+    "id": "T12",
+    "name": "Graceful failure when a translation file cannot load",
+    "result": "PASS",
+    "detail": "English fallback kept=True, status message shown=True"
+  },
+  {
+    "id": "T13",
+    "name": "prefers-reduced-motion disables marquee and reveal animations",
+    "result": "PASS",
+    "detail": "marquee animation=none, all content visible=True"
+  },
+  {
+    "id": "T14",
+    "name": "Privacy page: localized, 6 statements, back link keeps language",
+    "result": "PASS",
+    "detail": "title='Заявление о конфиденциальности — Алмас Магрупов', items=6, back=index.html?lang=ru"
+  },
+  {
+    "id": "T15",
+    "name": "Initial page weight under 1 MB (lazy images excluded)",
+    "result": "PASS",
+    "detail": "39 KB"
+  },
+  {
+    "id": "T16",
+    "name": "No console errors and no failed/4xx requests during the run",
+    "result": "PASS",
+    "detail": "console=[], requests=[]"
+  },
+  {
+    "id": "T17",
+    "name": "Mobile (360 px): menu opens by tap, link navigates and closes it",
+    "result": "PASS",
+    "detail": "visible=True, closed_after_tap=True, contact_top=443"
+  }
+]
