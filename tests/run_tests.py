@@ -172,6 +172,27 @@ with sync_playwright() as p:
     ok18 = hidden_before and shown and re.fullmatch(r"[^@\s]+@[^@\s]+\.[a-z]+", addr) and gm.startswith("https://mail.google.com/") and app.startswith("mailto:")
     rec("T18", "Contact: click reveals address with Gmail / mail-app / copy options (hidden before click)", bool(ok18), f"hidden_before={hidden_before}, shown={shown}, gmail_link_ok={gm.startswith('https://mail.google.com/')}, mailto_ok={app.startswith('mailto:')}")
     pg.close()
+    # T19 content: education facts and subject count in every language
+    miss = {}
+    for lg, needle in (("en", "Information Systems"), ("ru", "информационные системы"), ("kk", "ақпараттық жүйелер")):
+        pg = br.new_page(viewport={"width": 1280, "height": 800}); pg.goto(f"{BASE}/index.html?lang={lg}"); pg.wait_for_timeout(700)
+        edu = pg.inner_text("#education").lower(); n = pg.locator("#subjects li").count()
+        miss[lg] = {"kbtu": "kbtu" in edu, "major": needle.lower() in edu, "school113": "113" in edu, "subjects": n}
+        pg.close()
+    rec("T19", "Education shows KBTU, major and school 113; at least 10 subjects (EN, RU, KK)", all(v["kbtu"] and v["major"] and v["school113"] and v["subjects"] >= 10 for v in miss.values()), str(miss))
+
+    # T20 projects: description, stack, and a link or an explicit "no public demo" note
+    pg = br.new_page(viewport={"width": 1280, "height": 800}); pg.goto(f"{BASE}/index.html?lang=en"); pg.wait_for_timeout(700)
+    rows = pg.evaluate("[...document.querySelectorAll('#projects .rows .row')].map(r=>({h:r.querySelector('h3').textContent,stack:!!r.querySelector('.stack'),desc:r.innerText.length>120,link:!!r.querySelector('a[href^=http]'),note:/no public demo/i.test(r.innerText)}))")
+    rec("T20", "Projects: each has description, stack and a working link or a 'no public demo' note", len(rows) == 2 and all(r["stack"] and r["desc"] and (r["link"] or r["note"]) for r in rows), str(rows))
+    pg.close()
+
+    # T21 no third-party requests (privacy / NFR-05)
+    pg = br.new_page(viewport={"width": 1280, "height": 800}); hosts = set()
+    pg.on("request", lambda r: hosts.add(re.sub(r"^https?://([^/]+).*", r"\1", r.url)) if r.url.startswith("http") else None)
+    pg.goto(f"{BASE}/index.html?lang=kk", wait_until="networkidle"); pg.evaluate("window.scrollTo(0, document.body.scrollHeight)"); pg.wait_for_timeout(1500)
+    rec("T21", "Every request goes to the site's own origin (no third-party scripts, fonts or trackers)", len(hosts) == 1, f"hosts={sorted(hosts)}")
+    pg.close()
     br.close()
 
 json.dump(results, open(ROOT / "tests" / "results.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)

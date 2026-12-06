@@ -87,7 +87,7 @@
     "id": "T15",
     "name": "Initial page weight under 1 MB (lazy images excluded)",
     "result": "PASS",
-    "detail": "32 KB"
+    "detail": "138 KB"
   },
   {
     "id": "T16",
@@ -106,5 +106,23 @@
     "name": "Contact: click reveals address with Gmail / mail-app / copy options (hidden before click)",
     "result": "PASS",
     "detail": "hidden_before=True, shown=True, gmail_link_ok=True, mailto_ok=True"
+  },
+  {
+    "id": "T19",
+    "name": "Education shows KBTU, major and school 113; at least 10 subjects (EN, RU, KK)",
+    "result": "PASS",
+    "detail": "{'en': {'kbtu': True, 'major': True, 'school113': True, 'subjects': 12}, 'ru': {'kbtu': True, 'major': True, 'school113': True, 'subjects': 12}, 'kk': {'kbtu': True, 'major': True, 'school113': True, 'subjects': 12}}"
+  },
+  {
+    "id": "T20",
+    "name": "Projects: each has description, stack and a working link or a 'no public demo' note",
+    "result": "PASS",
+    "detail": "[{'h': 'Steppe Chess: Grandmaster Journey', 'stack': True, 'desc': True, 'link': True, 'note': False}, {'h': 'RAG Portfolio Assistant', 'stack': True, 'desc': True, 'link': False, 'note': True}]"
+  },
+  {
+    "id": "T21",
+    "name": "Every request goes to the site's own origin (no third-party scripts, fonts or trackers)",
+    "result": "PASS",
+    "detail": "hosts=['localhost:8765']"
   }
 ]
